@@ -54,8 +54,13 @@
       [label]="'publication.page.publisher'">
     </ds-generic-item-page-field>
     <div id="reportA11yButton">
-      <a class="btn btn-outline-primary" [routerLink]="['/info/contactus']" 
-        [queryParams]="{itemTitle: object.name, itemURL: absUrl}" role="button">
+      <!-- The item's handle URL, not the page's own: reading window.location
+           breaks SSR, and privacy plugins may scrub it -->
+      <a class="btn btn-outline-primary" [routerLink]="['/info/contactus']"
+        [queryParams]="{
+          itemTitle: object.name,
+          itemURL: object.handle ? 'https://hdl.handle.net/' + object.handle : ''
+        }" role="button">
         <i class="fas fa-circle-exclamation"></i> {{"info.contactus.accessibility" | translate}}
       </a>
     </div>

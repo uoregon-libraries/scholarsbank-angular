@@ -59,6 +59,4 @@ import { ItemComponent } from '../shared/item.component';
     TranslateModule,
   ],
 })
-export class UntypedItemComponent extends ItemComponent {
-  public absUrl = window.location.href;
-}
+export class UntypedItemComponent extends ItemComponent {}

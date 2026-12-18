@@ -59,5 +59,5 @@ import { ItemComponent } from '../shared/item.component';
   ],
 })
 export class PublicationComponent extends ItemComponent {
-  public absUrl = window.location.href;
+
 }
